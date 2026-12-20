@@ -1,0 +1,26 @@
+{
+ "@context": [
+  "https://www.w3.org/ns/credentials/v2",
+  "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+ ],
+ "id": "https://badges.astrax.space/achievements/BDG.CAMP.P01.json",
+ "type": [
+  "Achievement"
+ ],
+ "achievementType": "Course",
+ "humanCode": "BDG.CAMP.P01",
+ "name": "ロケット合宿 参加",
+ "description": "チャレンジワールドのロケット合宿に参加したことを示す。能力の達成は示さない。",
+ "criteria": {
+  "narrative": "参加者名簿に載っていること。試験はない。"
+ },
+ "creator": {
+  "id": "did:web:badges.astrax.space",
+  "type": [
+   "Profile"
+  ],
+  "name": "ASTRAX"
+ },
+ "inLanguage": "ja",
+ "version": "0.1（案）"
+}

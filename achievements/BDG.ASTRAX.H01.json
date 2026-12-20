@@ -1,0 +1,26 @@
+{
+ "@context": [
+  "https://www.w3.org/ns/credentials/v2",
+  "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+ ],
+ "id": "https://badges.astrax.space/achievements/BDG.ASTRAX.H01.json",
+ "type": [
+  "Achievement"
+ ],
+ "achievementType": "Badge",
+ "humanCode": "BDG.ASTRAX.H01",
+ "name": "宇宙教育の主催者",
+ "description": "学びの場を開いた・支えたことを示す（能力の体系の外の記録）。",
+ "criteria": {
+  "narrative": "主催の記録を人が確認した。"
+ },
+ "creator": {
+  "id": "did:web:badges.astrax.space",
+  "type": [
+   "Profile"
+  ],
+  "name": "ASTRAX"
+ },
+ "inLanguage": "ja",
+ "version": "0.1（案）"
+}

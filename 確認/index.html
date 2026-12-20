@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>ASTRAX オープンバッジの確認</title>
+<style>body{font-family:"Hiragino Sans",sans-serif;background:#0a1030;color:#fff;text-align:center;margin:0;padding:24px}
+img{width:min(280px,75vw)}#r{font-size:18px;font-weight:700;margin:14px}dl{max-width:520px;margin:auto;text-align:left}dt{color:#8fd8ff;margin-top:8px}dd{margin:0}
+footer{margin-top:28px;font-size:12px;opacity:.7}</style>
+<h1>バッジの確認</h1>
+<p>受け取ったバッジのファイル（PNG または jwt）を選んでください。ファイルはこのページの中だけで確かめ、送信しません。</p>
+<input type="file" id="f" accept=".png,.jwt,.txt">
+<div><img id="img" alt=""></div>
+<div id="r"></div>
+<dl id="d"></dl>
+<p style="max-width:520px;margin:12px auto;font-size:13px">絵の見た目は署名の対象ではありません。下に出る内容（署名された記録）で判断してください。</p>
+<footer>© ASTRAX　無断の転載と改変はご遠慮ください。</footer>
+<script src="判定.js"></script>
+<script>
+const JWK={"kty": "RSA", "n": "4VZB5lVYqnVQOmowperQJXW4KrFWOjt5v3TnYFfxYX2VU3f3VK7o68nJC8_6LQ64gyyziqYlgmQIspeG_Bu95PilMttzTrwR8Bak5wgnCVfU8I0vDKr7MON66S56XFWJA8YV-5OXtUTq4AjCChoUGD8q2Q_M6uklP9EP_bYyXcPXvQJU4KSqLI9Cbsgiu3WHk9KLiPFHBwJrwCvVIgfImFcNw31DLeNMqiiX1OAuIxzU8b9um4qixTlzSHM5ql_BMVeMjGvRu7qS5pM41c_3DgXpytmf5Qs90mhkjHLrmJeLrascaG4d223lDtC9QueJ5ZPJ_wYneDnnmVUKS4RoFQ", "e": "AQAB", "alg": "RS256", "use": "sig", "kid": "did:web:badges.astrax.space#key-1"}, ISSUER="did:web:badges.astrax.space", LIST="https://badges.astrax.space/status/1";
+const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+const day=x=>new Date(x).toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});
+async function show(jwt){
+  let list=null;
+  try{const res=await fetch("../status/1",{cache:"no-store"});if(res.ok)list=await res.text()}catch(e){}
+  const res=await Badge.judge(jwt,list,JWK,ISSUER);
+  r.textContent=Badge.LABEL[res.code];
+  r.style.color=res.code==="valid"?"#7dffa8":res.code==="unknown"?"#ffd66b":"#ff8a8a";
+  d.replaceChildren();
+  const c=res.data;
+  if(c)[["バッジ",c.name],["発行者",c.issuer.name],["取得日",day(c.awardedDate||c.validFrom)],
+        ["この1枚の発行日",day(c.validFrom)],["条件",c.credentialSubject.achievement.criteria.narrative]]
+    .forEach(([a,b])=>d.append(el("dt",a),el("dd",b)));
+}
+f.onchange=async()=>{const file=f.files[0];if(!file)return;const png=/\.png$/i.test(file.name);
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  if(png)img.src=URL.createObjectURL(file);else img.removeAttribute("src");
+  show((png?Badge.fromPng(bytes):new TextDecoder().decode(bytes))||"")};
+</script></html>

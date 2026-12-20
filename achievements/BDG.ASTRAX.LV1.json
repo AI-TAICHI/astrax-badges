@@ -1,0 +1,26 @@
+{
+ "@context": [
+  "https://www.w3.org/ns/credentials/v2",
+  "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+ ],
+ "id": "https://badges.astrax.space/achievements/BDG.ASTRAX.LV1.json",
+ "type": [
+  "Achievement"
+ ],
+ "achievementType": "Badge",
+ "humanCode": "BDG.ASTRAX.LV1",
+ "name": "宇宙研究・開発スキル標準 L1–L2",
+ "description": "能力バッジの組み合わせで、この標準の一定の段階に達したことを示す。",
+ "criteria": {
+  "narrative": "能力バッジ（k-basic・s-plan）が2件そろっていること。"
+ },
+ "creator": {
+  "id": "did:web:badges.astrax.space",
+  "type": [
+   "Profile"
+  ],
+  "name": "ASTRAX"
+ },
+ "inLanguage": "ja",
+ "version": "0.1（案）"
+}

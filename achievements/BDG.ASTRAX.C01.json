@@ -1,0 +1,26 @@
+{
+ "@context": [
+  "https://www.w3.org/ns/credentials/v2",
+  "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+ ],
+ "id": "https://badges.astrax.space/achievements/BDG.ASTRAX.C01.json",
+ "type": [
+  "Achievement"
+ ],
+ "achievementType": "Competency",
+ "humanCode": "BDG.ASTRAX.C01",
+ "name": "研究を計画できる",
+ "description": "研究の計画を立てられることを、講師が実際の課題で確かめたことを示す。",
+ "criteria": {
+  "narrative": "確認テストで正答が8割以上、かつ実際の課題を講師が確認。"
+ },
+ "creator": {
+  "id": "did:web:badges.astrax.space",
+  "type": [
+   "Profile"
+  ],
+  "name": "ASTRAX"
+ },
+ "inLanguage": "ja",
+ "version": "0.1（案）"
+}

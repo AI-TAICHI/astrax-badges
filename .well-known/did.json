@@ -1,0 +1,25 @@
+{
+ "@context": [
+  "https://www.w3.org/ns/did/v1",
+  "https://w3id.org/security/jwk/v1"
+ ],
+ "id": "did:web:badges.astrax.space",
+ "verificationMethod": [
+  {
+   "id": "did:web:badges.astrax.space#key-1",
+   "type": "JsonWebKey",
+   "controller": "did:web:badges.astrax.space",
+   "publicKeyJwk": {
+    "kty": "RSA",
+    "n": "4VZB5lVYqnVQOmowperQJXW4KrFWOjt5v3TnYFfxYX2VU3f3VK7o68nJC8_6LQ64gyyziqYlgmQIspeG_Bu95PilMttzTrwR8Bak5wgnCVfU8I0vDKr7MON66S56XFWJA8YV-5OXtUTq4AjCChoUGD8q2Q_M6uklP9EP_bYyXcPXvQJU4KSqLI9Cbsgiu3WHk9KLiPFHBwJrwCvVIgfImFcNw31DLeNMqiiX1OAuIxzU8b9um4qixTlzSHM5ql_BMVeMjGvRu7qS5pM41c_3DgXpytmf5Qs90mhkjHLrmJeLrascaG4d223lDtC9QueJ5ZPJ_wYneDnnmVUKS4RoFQ",
+    "e": "AQAB",
+    "alg": "RS256",
+    "use": "sig",
+    "kid": "did:web:badges.astrax.space#key-1"
+   }
+  }
+ ],
+ "assertionMethod": [
+  "did:web:badges.astrax.space#key-1"
+ ]
+}

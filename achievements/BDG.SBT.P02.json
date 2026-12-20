@@ -1,0 +1,26 @@
+{
+ "@context": [
+  "https://www.w3.org/ns/credentials/v2",
+  "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+ ],
+ "id": "https://badges.astrax.space/achievements/BDG.SBT.P02.json",
+ "type": [
+  "Achievement"
+ ],
+ "achievementType": "Course",
+ "humanCode": "BDG.SBT.P02",
+ "name": "宇宙ビジネス論2 参加",
+ "description": "星の杜 宇宙ビジネス論2（高校2年）の講義に参加したことを示す。能力の達成は示さない。",
+ "criteria": {
+  "narrative": "講義への出席の記録があること。試験はない。"
+ },
+ "creator": {
+  "id": "did:web:badges.astrax.space",
+  "type": [
+   "Profile"
+  ],
+  "name": "ASTRAX"
+ },
+ "inLanguage": "ja",
+ "version": "0.1（案）"
+}
